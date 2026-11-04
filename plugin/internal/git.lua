@@ -89,8 +89,7 @@ vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI", "BufEnter", "FocusG
           local marks = {}
           local hunks = {}
 
-          vim.text.diff(table.concat(result, "\n"), table.concat(current, "\n"), {
-            ignore_cr_at_eol = true,
+          vim.text.diff(table.concat(result, "\n") .. "\n", table.concat(current, "\n") .. "\n", {
             ignore_whitespace_change_at_eol = true,
             on_hunk = function(_, c1, s2, c2)
               if c1 == 1 and c2 > 1 then

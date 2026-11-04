@@ -20,7 +20,7 @@ end
 --- @param fargs string[]
 --- @param on_exit function
 --- @return nil
---- @overload fun(cmd: string[], fargs: string[]): string[], integer?
+--- @overload fun(cmd: string[], fargs?: string[]): string[], integer?
 function M.run(cmd, fargs, on_exit)
   ensure_git_editor()
 
@@ -79,7 +79,7 @@ function M.run(cmd, fargs, on_exit)
     process:close()
 
     local function rtrim(s)
-      while #s > 0 and s:sub(-#sep) == sep do
+      if s:sub(-#sep) == sep then
         s = s:sub(1, -#sep - 1)
       end
       return s
