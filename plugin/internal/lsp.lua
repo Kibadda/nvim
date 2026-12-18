@@ -31,6 +31,7 @@ require "me.lsp.progress"
 
 vim.lsp.enable {
   "lua-language-server",
+  "stylua",
   "nil",
   "intelephense",
   "typescript-language-server",

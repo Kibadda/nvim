@@ -4,17 +4,17 @@ local M = {}
 
 --- @type me.formatter.tool[]
 M.tools = {
-  {
-    cmd = {
-      "stylua",
-      "--search-parent-directories",
-      "--respect-ignores",
-      "--stdin-filepath",
-      "$FILE",
-      "-",
-    },
-    filetypes = { "lua" },
-  },
+  -- {
+  --   cmd = {
+  --     "stylua",
+  --     "--search-parent-directories",
+  --     "--respect-ignores",
+  --     "--stdin-filepath",
+  --     "$FILE",
+  --     "-",
+  --   },
+  --   filetypes = { "lua" },
+  -- },
 }
 
 --- @param tool me.formatter.tool
