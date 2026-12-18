@@ -197,7 +197,7 @@ function M:on_buf_load(stdout)
       elseif prefix == "MM" or prefix == "AM" or prefix == "MD" or prefix == "AD" or prefix == "RM" then
         table.insert(section.staged, { file = file, section = "staged" })
         table.insert(section.unstaged, { file = file, section = "unstaged" })
-      elseif prefix == "UU" or prefix == "AA" or prefix == "DU" then
+      elseif prefix == "UU" or prefix == "AA" or prefix == "DU" or prefix == "UD" then
         table.insert(section.unmerged, { file = file, section = "unmerged" })
       else
         error(line)
