@@ -40,12 +40,12 @@ end
 vim.g.fake = {
   {
     enabled = function(buf)
-      return vim.uri_from_bufnr(buf):find "advent%-of%-code" ~= nil
+      return vim.uri.from_buf(buf):find "advent%-of%-code" ~= nil
     end,
     codeactions = function(buf)
       local codeactions = {}
 
-      local year, month = vim.uri_from_bufnr(buf):match "lua/advent%-of%-code/([^/]+)/([^/]+)/init%.lua"
+      local year, month = vim.uri.from_buf(buf):match "lua/advent%-of%-code/([^/]+)/([^/]+)/init%.lua"
 
       if year and month then
         table.insert(codeactions, {

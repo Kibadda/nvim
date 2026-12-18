@@ -147,8 +147,8 @@ vim.api.nvim_create_user_command("Rename", function()
     local changes = {
       files = {
         {
-          oldUri = vim.uri_from_fname(old),
-          newUri = vim.uri_from_fname(new),
+          oldUri = vim.uri.from_fname(old),
+          newUri = vim.uri.from_fname(new),
         },
       },
     }

@@ -8,7 +8,7 @@ M.lsp = {
   [vim.lsp.protocol.Methods.textDocument_codeLens] = function(params)
     --- @cast params lsp.CodeLensParams
 
-    local bufnr = vim.uri_to_bufnr(params.textDocument.uri)
+    local bufnr = vim.uri.to_buf(params.textDocument.uri)
     local lines = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
     local reverse = vim.b[bufnr].fargs[1] == "--cached"
 
@@ -74,7 +74,7 @@ M.lsp = {
       return {}
     end
 
-    local bufnr = vim.uri_to_bufnr(params.textDocument.uri)
+    local bufnr = vim.uri.to_buf(params.textDocument.uri)
 
     local reverse = vim.b[bufnr].fargs[1] == "--cached"
 

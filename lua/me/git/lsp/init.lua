@@ -81,7 +81,7 @@ local handlers = {
 
   --- @type fun(params: lsp.CodeActionParams, callback: function)
   [methods.textDocument_codeAction] = function(params, callback)
-    local bufnr = vim.uri_to_bufnr(params.textDocument.uri)
+    local bufnr = vim.uri.to_buf(params.textDocument.uri)
 
     local codeactions = {}
 
@@ -96,7 +96,7 @@ local handlers = {
 
   --- @type fun(params: lsp.CodeLensParams, callback: function)
   [methods.textDocument_codeLens] = function(params, callback)
-    local bufnr = vim.uri_to_bufnr(params.textDocument.uri)
+    local bufnr = vim.uri.to_buf(params.textDocument.uri)
 
     local codelenses = {}
 
@@ -111,7 +111,7 @@ local handlers = {
 
   --- @type fun(params: lsp.HoverParams, callback: function)
   [methods.textDocument_hover] = function(params, callback)
-    local bufnr = vim.uri_to_bufnr(params.textDocument.uri)
+    local bufnr = vim.uri.to_buf(params.textDocument.uri)
 
     if vim.b[bufnr].lsp and vim.b[bufnr].lsp[methods.textDocument_hover] then
       vim.b[bufnr].lsp[methods.textDocument_hover](params)
@@ -124,7 +124,7 @@ local handlers = {
 
   --- @type fun(params: lsp.DefinitionParams, callback: function)
   [methods.textDocument_definition] = function(params, callback)
-    local bufnr = vim.uri_to_bufnr(params.textDocument.uri)
+    local bufnr = vim.uri.to_buf(params.textDocument.uri)
 
     if vim.b[bufnr].lsp and vim.b[bufnr].lsp[methods.textDocument_definition] then
       vim.b[bufnr].lsp[methods.textDocument_definition](params)
@@ -157,7 +157,7 @@ local handlers = {
 
   --- @type fun(params: lsp.SignatureHelpParams, callback: function)
   [methods.textDocument_signatureHelp] = function(params, callback)
-    local bufnr = vim.uri_to_bufnr(params.textDocument.uri)
+    local bufnr = vim.uri.to_buf(params.textDocument.uri)
 
     if vim.b[bufnr].lsp and vim.b[bufnr].lsp[methods.textDocument_signatureHelp] then
       vim.b[bufnr].lsp[methods.textDocument_signatureHelp](params)
